@@ -228,7 +228,7 @@ function m3Auction(el, ctx) {
     let cum = 0, setter = null;
     bids.forEach(b => { b.from = cum; b.sold = clamp(R.d - cum, 0, b.cap); if (b.sold > 0) setter = b; cum += b.cap; });
     const price = setter ? setter.bid : 0;
-    const mine = bids.find(b => b.me); const profit = (price - me.cost) * mine.sold * EUR;
+    const mine = bids.find(b => b.me); const profit = mine.sold > 0 ? Math.round((price - me.cost) * mine.sold * EUR) : 0;
     log.push({ r: R, bid, price, sold: mine.sold, cap: mine.cap, profit, setter: setter.me });
     const maxB = Math.max(...bids.map(b => b.bid), 1);
     let msg;
