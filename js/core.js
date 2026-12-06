@@ -235,6 +235,7 @@ class Clip {
     const next = () => { if (!this.playing || this.i !== i) return; if (i + 1 < this.scenes.length) this.play(i + 1); else this.finish(); };
     requestAnimationFrame(() => { seg.style.transition = `width ${d}ms linear`; seg.style.width = '100%'; });
     const src = this.opts.audio ? `${this.opts.audio}${i + 1}.mp3?v=${this.opts.audioV || 1}` : null;
+    if (src && Voice.on) Voice.audio.onloadedmetadata = () => { if (this.i !== i || !isFinite(Voice.audio.duration)) return; seg.style.transition = 'none'; seg.style.width = '0'; void seg.offsetWidth; seg.style.transition = `width ${Voice.audio.duration}s linear`; seg.style.width = '100%'; };
     const spoke = Voice.speak(s.text, s.who, () => { this.timer = setTimeout(next, 700); }, src);
     if (!spoke) this.timer = setTimeout(next, d);
   }
