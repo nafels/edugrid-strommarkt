@@ -382,6 +382,14 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .score5 button.auto{box-shadow:0 0 0 3px var(--yellow)}
 .result-card{background:linear-gradient(135deg,#fff,var(--blue-ll));border:3px solid var(--blue);border-radius:18px;padding:20px}
 
+/* ---------- Feedback ---------- */
+.fb-banner{margin-top:22px;display:flex;gap:18px;align-items:center;background:var(--merke);border:2px solid var(--yellow);border-radius:var(--radius);padding:16px 20px}
+.fb-banner img{width:90px;flex:none}
+.fb-banner h3{margin:0 0 4px}
+.fb-banner .btn{text-decoration:none}
+.fb-frame{border:2px solid var(--blue);border-radius:var(--radius);overflow:hidden;background:#fff}
+.fb-frame iframe{width:100%;height:calc(100vh - 230px);min-height:620px;border:0;display:block}
+
 /* ---------- Kleine Helfer ---------- */
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{height:12px}

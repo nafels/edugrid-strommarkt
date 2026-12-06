@@ -8,6 +8,11 @@ const IMG = {
   emmaZukunft: 'assets/emma-zukunft.webp', beide: 'assets/eddy-emma.webp', logo: 'assets/logo-edugrid.webp', mast: 'assets/mast.webp'
 };
 
+const FEEDBACK = {
+  stunde: 'https://docs.google.com/forms/d/e/1FAIpQLSf6TPWyhKzhJiz4R05QcMUsOg2pbeBcj3-nmLATTFRCDOOpHg/viewform',
+  workbook: 'https://docs.google.com/forms/d/e/1FAIpQLScQM9CmHrCl5W2Fd2I6N7JAzrDVOC5juIHzsQH2DG1xkwO1Fw/viewform'
+};
+
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -263,6 +268,7 @@ const App = {
     const mod = this.modules.find(m => m.id === parts[0]);
     const main = $('#main'); main.innerHTML = ''; window.scrollTo(0, 0);
     const crumb = $('#crumb');
+    if (parts[0] === 'feedback') { crumb.textContent = 'Feedback'; this.feedback(main, parts[1] === 'workbook' ? 'workbook' : 'stunde'); return; }
     if (!mod) { crumb.textContent = 'Deutscher Strommarkt · interaktiv'; this.home(main); return; }
     const step = clamp(parseInt(parts[1] || '0', 10) || 0, 0, mod.steps.length);
     crumb.textContent = `Modul ${mod.nr} – ${mod.title}`;
@@ -275,7 +281,9 @@ const App = {
         <p class="muted">Jedes Modul startet mit einem kurzen Erklärclip. Danach kommen die Aufgaben. Du kannst sie in deinem Tempo bearbeiten.</p></div>
         <img class="hero-img a-float" src="${IMG.beide}" alt="Eddy und Emma"></section>
       <div class="mod-grid"></div>
-      <div class="info-strip"><img src="${IMG.logo}" alt="EduGrid – Designed at TU Munich"><span>Begleitend zum EduGrid-Workbook „Strommarkt“. Keine Anmeldung, keine Datenspeicherung auf einem Server. Dein Fortschritt bleibt nur auf diesem Gerät.</span></div></div>`);
+      <div class="fb-banner"><img src="${IMG.eddyCool}" alt=""><div><h3>Deine Meinung zählt!</h3><p>Wie fandest du die Stunde und das Workbook? Sag es Eddy und Emma, anonym und in 3 Minuten.</p>
+        <div class="row"><a class="btn yellow" href="#/feedback">💬 Feedback zur Stunde</a><a class="btn sec" href="#/feedback/workbook">📘 Feedback zum Workbook</a></div></div></div>
+      <div class="info-strip"><img src="${IMG.logo}" alt="EduGrid – Designed at TU Munich"><span>Begleitend zum EduGrid-Workbook „Strommarkt“. Keine Anmeldung nötig. Die Aufgaben speichern nichts auf einem Server, dein Fortschritt bleibt nur auf diesem Gerät.</span></div></div>`);
     const grid = $('.mod-grid', page);
     this.modules.forEach(m => {
       const n = m.steps.length + 1, c = Store.count(m.id);
@@ -283,6 +291,16 @@ const App = {
       grid.appendChild(h(`<a class="mod-card" href="#/${m.id}"><div><span class="nr">${m.nr}</span><h3>${m.title}</h3><div>${m.teaser}</div><div class="ref">📘 Workbook ${m.ref}</div><div class="prog">${prog}</div></div>
         <img src="${m.img}" alt="">${c >= n ? '<span class="done-badge">✓ geschafft</span>' : ''}</a>`));
     });
+    main.appendChild(page);
+  },
+  feedback(main, which) {
+    const T = { stunde: ['💬 Feedback zur Stunde', 'Wie hat dir die heutige Unterrichtsstunde gefallen?'], workbook: ['📘 Feedback zum Workbook', 'Wie findest du das Workbook insgesamt?'] };
+    const page = h(`<div class="page">${WAVE}<h1>Dein Feedback</h1>
+      ${talk('eddy', 'Hilf uns, Workbook und Website besser zu machen! Dein Feedback ist <b>anonym</b>, bitte schreib keinen Namen hinein.', { img: IMG.eddyCool, right: false })}
+      <div class="steps">${Object.keys(T).map(k => `<a class="step-btn${k === which ? ' active' : ''}" href="#/feedback${k === 'workbook' ? '/workbook' : ''}" style="text-decoration:none">${T[k][0]}</a>`).join('')}</div>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${T[which][1]}</b><a class="btn sec sm" href="${FEEDBACK[which]}" target="_blank" rel="noopener">Im neuen Tab öffnen ↗</a></div>
+      <div class="fb-frame"><iframe src="${FEEDBACK[which]}?embedded=true" title="${T[which][0]}" loading="lazy">Wird geladen …</iframe></div>
+      <p class="small muted" style="margin-top:8px">Das Formular wird von Google Formulare bereitgestellt. Es werden keine Namen oder E-Mail-Adressen erfasst.</p></div>`);
     main.appendChild(page);
   },
   module(main, mod, step) {
