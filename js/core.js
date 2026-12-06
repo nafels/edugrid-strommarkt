@@ -146,26 +146,56 @@ function quizBlock(el, q, onOk) {
 }
 
 /* ---------- Erklärclip ---------- */
+/* Ton: vorrangig vorab aufgenommene deutsche Sprachdateien (audio/*.mp3, Emma = Frauenstimme, Eddy = Männerstimme).
+   Fehlt eine Datei, wird nur eine deutsche Systemstimme verwendet – nie eine englische. */
 const Voice = {
-  on: false, voice: null,
+  on: false, voices: { emma: null, eddy: null }, audio: null, _cb: null,
   init() {
+    try { this.on = localStorage.getItem('edugrid-ton') === '1'; } catch (e) { }
+    this.audio = new Audio(); this.audio.preload = 'auto';
+    this.audio.addEventListener('ended', () => this._done());
     if (!('speechSynthesis' in window)) return;
-    const pick = () => { const v = speechSynthesis.getVoices(); this.voice = v.find(x => /de[-_]DE/i.test(x.lang) && /anna|petra|helena|google/i.test(x.name)) || v.find(x => /^de/i.test(x.lang)) || null; };
+    const pick = () => {
+      const de = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
+      const fem = /anna|helena|petra|katja|hedda|marlene|vicki|amala|seraphina|google deutsch|female|frau/i;
+      const mal = /markus|martin|yannick|viktor|stefan|conrad|killian|hans|male|mann/i;
+      this.voices.emma = de.find(v => fem.test(v.name)) || de.find(v => !mal.test(v.name)) || de[0] || null;
+      this.voices.eddy = de.find(v => mal.test(v.name)) || null;
+    };
     pick(); speechSynthesis.onvoiceschanged = pick;
   },
-  speak(text, who, onend) {
-    if (!this.on || !('speechSynthesis' in window)) return false;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, '').replace(/ct\/kWh/g, 'Cent pro Kilowattstunde').replace(/kWh/g, 'Kilowattstunden').replace(/GW/g, 'Gigawatt').replace(/MW/g, 'Megawatt').replace(/CO₂/g, 'CO2').replace(/→/g, ''));
-    u.lang = 'de-DE'; if (this.voice) u.voice = this.voice;
-    u.rate = 1.0; u.pitch = who === 'eddy' ? 1.35 : 1.05;
-    let fired = false; const done = () => { if (!fired) { fired = true; onend(); } };
-    u.onend = done; u.onerror = done;
-    speechSynthesis.speak(u);
-    return true;
+  setOn(v) { this.on = v; try { localStorage.setItem('edugrid-ton', v ? '1' : '0'); } catch (e) { } },
+  unlock() { try { this.audio.muted = true; const p = this.audio.play(); if (p) p.then(() => { this.audio.pause(); this.audio.muted = false; }).catch(() => { this.audio.muted = false; }); } catch (e) { } },
+  _done() { const cb = this._cb; this._cb = null; if (cb) cb(); },
+  speak(text, who, onend, src) {
+    if (!this.on) return false;
+    this.stop(); this._cb = onend;
+    if (src) {
+      this.audio.src = src; this.audio.muted = false;
+      const fail = () => { if (this._cb === onend) { if (!this.tts(text, who)) { this._cb = null; onend(); } } };
+      this.audio.onerror = fail;
+      const p = this.audio.play(); if (p && p.catch) p.catch(fail);
+      return true;
+    }
+    return this.tts(text, who) ? true : (this._cb = null, false);
   },
-  stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  tts(text, who) {
+    if (!('speechSynthesis' in window)) return false;
+    const v = who === 'eddy' ? (this.voices.eddy || this.voices.emma) : this.voices.emma;
+    if (!v) return false; // keine deutsche Stimme vorhanden → lieber stumm als mit englischem Akzent
+    const u = new SpeechSynthesisUtterance(spokenText(text));
+    u.lang = v.lang; u.voice = v; u.rate = 0.95; u.pitch = who === 'eddy' && !this.voices.eddy ? 0.8 : 1;
+    u.onend = () => this._done(); u.onerror = () => this._done();
+    speechSynthesis.speak(u); return true;
+  },
+  stop() { this._cb = null; try { this.audio.pause(); } catch (e) { } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 };
+function spokenText(t) {
+  return t.replace(/<[^>]+>/g, '').replace(/ct\/kWh/g, 'Cent pro Kilowattstunde').replace(/(\d)\s?kWh/g, '$1 Kilowattstunden').replace(/kWh/g, 'Kilowattstunde')
+    .replace(/(\d)\s?GW/g, '$1 Gigawatt').replace(/(\d)\s?MW/g, '$1 Megawatt').replace(/(\d)\s?kV/g, '$1 Kilovolt').replace(/(\d)\s?kW\b/g, '$1 Kilowatt').replace(/(\d)\s?W\b/g, '$1 Watt')
+    .replace(/(\d)\s?ct\b/g, '$1 Cent').replace(/(\d)\s?€/g, '$1 Euro').replace(/CO₂/g, 'CO2').replace(/ÜNB/g, 'Übertragungsnetzbetreiber').replace(/VNB/g, 'Verteilnetzbetreiber')
+    .replace(/Ø/g, 'durchschnittlich').replace(/\s=\s/g, ' ist gleich ').replace(/[×·]/g, ' mal ').replace(/→/g, ',').replace(/\s–\s/g, ', ').replace(/\s+/g, ' ').trim();
+}
 Voice.init();
 
 class Clip {
@@ -174,19 +204,20 @@ class Clip {
     el.innerHTML = `<div class="clip"><div class="clip-stage"><div class="clip-visual"></div><div class="clip-talk"><img alt=""><div class="bub"></div></div>
       <div class="clip-big"><img src="${opts.cover || IMG.beide}" alt="Eddy und Emma"><div class="vis-big" style="font-size:24px">${opts.title || 'Erklärclip'}</div>
       <div class="muted">ca. ${Math.round(scenes.reduce((s, x) => s + this.dur(x), 0) / 1000 / 10) * 10} Sekunden · mit Eddy & Emma</div>
-      <button class="btn yellow">▶ Clip starten</button></div></div>
+      <div class="row" style="justify-content:center"><button class="btn yellow" data-snd="1">🔊 Mit Ton starten</button><button class="btn sec" data-snd="0">▶ Ohne Ton</button></div></div></div>
       <div class="clip-ctrl"><button class="cb" data-a="prev" aria-label="zurück">⏮</button><button class="cb main" data-a="play" aria-label="Play/Pause">▶</button><button class="cb" data-a="next" aria-label="weiter">⏭</button>
       <div class="segs">${scenes.map(() => '<i><b></b></i>').join('')}</div><button class="sound">🔇 Ton aus</button></div></div>`;
     this.vis = $('.clip-visual', el); this.talkEl = $('.clip-talk', el); this.img = $('.clip-talk img', el); this.bub = $('.clip-talk .bub', el);
     this.big = $('.clip-big', el); this.playBtn = $('[data-a=play]', el); this.segs = $$('.segs i', el); this.soundBtn = $('.sound', el);
-    $('.clip-big .btn', el).onclick = () => { this.big.classList.add('hidden'); this.play(0); };
+    $$('.clip-big [data-snd]', el).forEach(b => b.onclick = () => { Voice.setOn(b.dataset.snd === '1'); this.syncSound(); this.big.classList.add('hidden'); this.play(0); });
     this.playBtn.onclick = () => this.playing ? this.pause() : (this.big.classList.add('hidden'), this.play(this.i >= this.scenes.length ? 0 : this.i));
     $('[data-a=prev]', el).onclick = () => { this.big.classList.add('hidden'); this.play(Math.max(0, this.i - 1)); };
     $('[data-a=next]', el).onclick = () => { this.big.classList.add('hidden'); if (this.i + 1 < this.scenes.length) this.play(this.i + 1); else this.finish(); };
-    this.soundBtn.onclick = () => { Voice.on = !Voice.on; this.soundBtn.classList.toggle('on', Voice.on); this.soundBtn.textContent = Voice.on ? '🔊 Ton an' : '🔇 Ton aus'; if (this.playing) this.play(this.i); else Voice.stop(); };
-    if (Voice.on) { this.soundBtn.classList.add('on'); this.soundBtn.textContent = '🔊 Ton an'; }
+    this.soundBtn.onclick = () => { Voice.setOn(!Voice.on); this.syncSound(); if (this.playing) this.play(this.i); else Voice.stop(); };
+    this.syncSound();
     this.show(0, false);
   }
+  syncSound() { this.soundBtn.classList.toggle('on', Voice.on); this.soundBtn.textContent = Voice.on ? '🔊 Ton an' : '🔇 Ton aus'; }
   dur(s) { return s.dur || Math.max(4500, s.text.replace(/<[^>]+>/g, '').length * 62 + 1500); }
   show(i, animate = true) {
     const s = this.scenes[i];
@@ -203,7 +234,8 @@ class Clip {
     const s = this.scenes[i], d = this.dur(s), seg = $('b', this.segs[i]);
     const next = () => { if (!this.playing || this.i !== i) return; if (i + 1 < this.scenes.length) this.play(i + 1); else this.finish(); };
     requestAnimationFrame(() => { seg.style.transition = `width ${d}ms linear`; seg.style.width = '100%'; });
-    const spoke = Voice.speak(s.text, s.who, () => { this.timer = setTimeout(next, 700); });
+    const src = this.opts.audio ? `${this.opts.audio}${i + 1}.mp3?v=${this.opts.audioV || 1}` : null;
+    const spoke = Voice.speak(s.text, s.who, () => { this.timer = setTimeout(next, 700); }, src);
     if (!spoke) this.timer = setTimeout(next, d);
   }
   pause() { this.playing = false; clearTimeout(this.timer); Voice.stop(); this.playBtn.textContent = '▶'; const b = $('b', this.segs[this.i]); if (b) { b.style.transition = 'none'; b.style.width = '0'; } }
@@ -268,7 +300,7 @@ const App = {
     if (step === 0) {
       body.appendChild(h(`<div>${talk('eddy', mod.clipIntro || 'Bevor es losgeht: Schau dir den kurzen Clip an!', { img: IMG.eddyFrage, right: false })}</div>`));
       const holder = h('<div></div>'); body.appendChild(holder);
-      const clip = new Clip(holder, mod.clip, { title: mod.clipTitle, cover: mod.clipCover, onEnd: markDone, onNext: () => go(1) });
+      const clip = new Clip(holder, mod.clip, { title: mod.clipTitle, cover: mod.clipCover, audio: `audio/${mod.id}-`, onEnd: markDone, onNext: () => go(1) });
       this.current = { destroy: () => clip.destroy() };
     } else {
       const s = mod.steps[step - 1];

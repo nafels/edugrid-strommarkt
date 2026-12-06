@@ -1,0 +1,157 @@
+[
+ {
+  "file": "akteure-1.mp3",
+  "who": "eddy",
+  "text": "Kraftwerke, Börsen, Händler, Netzbetreiber … Wer macht hier eigentlich was?"
+ },
+ {
+  "file": "akteure-2.mp3",
+  "who": "emma",
+  "text": "Stell es dir wie eine Pizzalieferung vor: Einer backt, einer verkauft, einer fährt aus, und einer achtet auf die Regeln."
+ },
+ {
+  "file": "akteure-3.mp3",
+  "who": "emma",
+  "text": "Die Erzeuger sind die Bäcker: Kraftwerke, Wind- und Solarparks. Händler und Strombörse sind der Großhandel und der Marktplatz."
+ },
+ {
+  "file": "akteure-4.mp3",
+  "who": "emma",
+  "text": "Der Lieferant, zum Beispiel dein Stadtwerk, ist der Lieferdienst. Er verkauft dir den Strom und schickt dir die Rechnung."
+ },
+ {
+  "file": "akteure-5.mp3",
+  "who": "emma",
+  "text": "Das Netz sind die Straßen: Die Übertragungsnetzbetreiber betreiben die Stromautobahnen, die Verteilnetzbetreiber die Straßen bis zu deiner Haustür."
+ },
+ {
+  "file": "akteure-6.mp3",
+  "who": "emma",
+  "text": "Niemand baut eine zweite Leitung zu deinem Haus. Das Netz ist ein natürliches Monopol. Deshalb passt die Bundesnetzagentur als Schiedsrichter auf die Preise auf."
+ },
+ {
+  "file": "akteure-7.mp3",
+  "who": "eddy",
+  "text": "Aber eine Pizza kann man warmhalten oder einfrieren. Geht das mit Strom auch?"
+ },
+ {
+  "file": "akteure-8.mp3",
+  "who": "emma",
+  "text": "Gute Frage, nein! Strom muss in derselben Sekunde erzeugt werden, in der du ihn nutzt. Da hinkt der Pizza-Vergleich. Und jetzt erkunde die Akteure selbst!"
+ },
+ {
+  "file": "haushalt-1.mp3",
+  "who": "eddy",
+  "text": "Mein Föhn hat 2.000 Watt, der Kühlschrank nur 80 Watt. Dann ist doch der Föhn der Stromfresser, oder?"
+ },
+ {
+  "file": "haushalt-2.mp3",
+  "who": "emma",
+  "text": "Nicht unbedingt! Die Leistung in Watt sagt, wie schnell ein Gerät Energie umsetzt, wie die Geschwindigkeit beim Auto. Die Energie in Kilowattstunden sagt, wie viel. Das ist die gefahrene Strecke, und dafür bezahlst du."
+ },
+ {
+  "file": "haushalt-3.mp3",
+  "who": "emma",
+  "text": "Die Formel lautet: Energie ist gleich Leistung mal Zeit. Der Föhn läuft 10 Minuten am Tag, der Kühlschrank-Kompressor 6 Stunden, und zwar jeden Tag!"
+ },
+ {
+  "file": "haushalt-4.mp3",
+  "who": "emma",
+  "text": "Und die Kosten? Energie mal Preis. Bei 37 Cent pro Kilowattstunde kostet der Kühlschrank rund 65 Euro im Jahr, mehr als der Föhn."
+ },
+ {
+  "file": "haushalt-5.mp3",
+  "who": "emma",
+  "text": "Auf deiner Stromrechnung stehen zwei Preise: der Grundpreis, den du jeden Monat zahlst, und der Arbeitspreis für jede Kilowattstunde."
+ },
+ {
+  "file": "haushalt-6.mp3",
+  "who": "eddy",
+  "text": "Und ist es egal, wann ich meine Wäsche wasche?"
+ },
+ {
+  "file": "haushalt-7.mp3",
+  "who": "emma",
+  "text": "Mit einem festen Tarif ja. Mit einem dynamischen Tarif ändert sich der Preis jede Stunde: Mittags ist Strom oft günstig, weil viel Sonne scheint, abends teuer."
+ },
+ {
+  "file": "haushalt-8.mp3",
+  "who": "emma",
+  "text": "Teste jetzt selbst: Welche Geräte kosten wie viel, wie liest man eine Stromrechnung, und wann lohnt sich das Verschieben?"
+ },
+ {
+  "file": "merit-order-1.mp3",
+  "who": "eddy",
+  "text": "Wer legt eigentlich fest, was Strom an der Börse kostet? Gibt es da einen Chef für den Strompreis?"
+ },
+ {
+  "file": "merit-order-2.mp3",
+  "who": "emma",
+  "text": "Nein, einen Chef gibt es nicht! An der Strombörse bieten alle Kraftwerke ihren Strom an. Wichtig sind ihre Grenzkosten: Was kostet eine zusätzliche Kilowattstunde?"
+ },
+ {
+  "file": "merit-order-3.mp3",
+  "who": "emma",
+  "text": "Wind und Sonne brauchen keinen Brennstoff. Ihre Grenzkosten liegen fast bei null. Kohle- und Gaskraftwerke müssen Brennstoff und CO2-Zertifikate bezahlen."
+ },
+ {
+  "file": "merit-order-4.mp3",
+  "who": "emma",
+  "text": "Die Börse sortiert alle Angebote: vom günstigsten zum teuersten. Diese Reihenfolge heißt Merit-Order."
+ },
+ {
+  "file": "merit-order-5.mp3",
+  "who": "eddy",
+  "text": "Und wie viele Kraftwerke werden dann gebraucht? Alle?"
+ },
+ {
+  "file": "merit-order-6.mp3",
+  "who": "emma",
+  "text": "Nur so viele, bis die Nachfrage gedeckt ist, hier 60 Gigawatt. Das letzte Kraftwerk, das noch gebraucht wird, setzt den Preis. Und den bekommen alle: 18 Cent pro Kilowattstunde."
+ },
+ {
+  "file": "merit-order-7.mp3",
+  "who": "eddy",
+  "text": "Und was passiert, wenn plötzlich viel Wind weht?"
+ },
+ {
+  "file": "merit-order-8.mp3",
+  "who": "emma",
+  "text": "Dann rutschen alle Kraftwerke nach rechts. Teure Kraftwerke werden nicht mehr gebraucht und der Preis sinkt auf 12 Cent pro Kilowattstunde. Das ist der Merit-Order-Effekt. Probier es gleich selbst aus!"
+ },
+ {
+  "file": "zukunft-1.mp3",
+  "who": "emma",
+  "text": "Wir reisen ins Jahr 2040! Ihr plant als Team die Stromversorgung von München."
+ },
+ {
+  "file": "zukunft-2.mp3",
+  "who": "emma",
+  "text": "Euer Strom muss drei Wetterlagen überstehen: einen sonnigen Mittag im Mai, einen windstillen Winterabend und einen kalten, windigen Wintermorgen."
+ },
+ {
+  "file": "zukunft-3.mp3",
+  "who": "emma",
+  "text": "Dafür kauft ihr Pakete: Solar, Wind, Wasserkraft und Biogas, Gas, Batterien, Fernleitungen und Lastmanagement. Jedes Paket kostet Münzen, ihr habt höchstens 20."
+ },
+ {
+  "file": "zukunft-4.mp3",
+  "who": "eddy",
+  "text": "Solar ist billig, dann nehme ich einfach nur Solar!"
+ },
+ {
+  "file": "zukunft-5.mp3",
+  "who": "emma",
+  "text": "Vorsicht! Am windstillen Winterabend liefert Solar 0 Megawatt. Achtet darauf, was jedes Paket in jeder Wetterlage liefert."
+ },
+ {
+  "file": "zukunft-6.mp3",
+  "who": "emma",
+  "text": "Gaskraftwerke liefern immer, aber jedes Gas-Paket, das wirklich laufen muss, bringt einen CO2-Punkt. Euer Ziel: sicher, bezahlbar und klimafreundlich."
+ },
+ {
+  "file": "zukunft-7.mp3",
+  "who": "emma",
+  "text": "Tipp: Rechnet zuerst den windstillen Winterabend durch, der ist am schwierigsten. Los geht’s!"
+ }
+]

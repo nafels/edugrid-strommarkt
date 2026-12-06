@@ -112,6 +112,9 @@ p{margin:0 0 .7em}
 .merke b:first-child{display:block;color:var(--navy);margin-bottom:4px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
 .grid2.even{grid-template-columns:1fr 1fr}
+.grid2.wide{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.grid2.mid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.mission .talk img{width:46px}
 
 /* ---------- Sprechblasen Eddy & Emma ---------- */
 .talk{display:flex;align-items:flex-end;gap:10px;margin:10px 0}
@@ -278,7 +281,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .actor-node.reg circle.bg{stroke:#8a96a8}
 .actor-node.bn circle.bg{stroke:#e09a7a}
 .actor-node.active circle.bg{fill:var(--merke);stroke:var(--yellow-d);stroke-width:5}
-.actor-node text{font-family:var(--font);font-weight:bold;fill:var(--navy);font-size:17px;text-anchor:middle}
+.actor-node text{font-family:var(--font);font-weight:bold;fill:var(--navy);font-size:21px;text-anchor:middle}
 .actor-node .ico{fill:none;stroke:var(--blue-d);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .actor-node .seen{display:none}
 .actor-node.visited .seen{display:block}
@@ -288,10 +291,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .flow.geld{stroke:var(--green);stroke-dasharray:14 10}
 .flow.handel{stroke:var(--blue);stroke-dasharray:6 8}
 .flow.regel{stroke:#e0603a;stroke-dasharray:3 9;stroke-width:4}
-.flow-lab{font-family:var(--font);font-size:15px;font-weight:bold;opacity:0;transition:opacity .4s;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.flow-lab{font-family:var(--font);font-size:19px;font-weight:bold;opacity:0;transition:opacity .4s;paint-order:stroke;stroke:#fff;stroke-width:5px}
 .flow-lab.on{opacity:1}
 @keyframes dash{to{stroke-dashoffset:-24}}
-.band{font-family:var(--font);font-size:15px;font-weight:bold;fill:var(--navy)}
+.band{font-family:var(--font);font-size:18px;font-weight:bold;fill:var(--navy)}
 .toggle{border:2px solid;background:#fff;border-radius:22px;padding:8px 14px;font-weight:bold;min-height:44px;font-size:15px}
 .toggle.t-strom{border-color:var(--yellow-d);color:#8a6200}.toggle.t-strom.on{background:var(--yellow);color:var(--navy)}
 .toggle.t-geld{border-color:var(--green);color:#2f6b23}.toggle.t-geld.on{background:var(--green);color:#fff}
@@ -391,7 +394,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 @media (max-width:900px){
   .hero{grid-template-columns:1fr}
   .hero-img{max-width:220px}
-  .grid2,.grid2.even{grid-template-columns:1fr}
+  .grid2,.grid2.even,.grid2.wide,.grid2.mid{grid-template-columns:1fr}
   .plant-pick{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
